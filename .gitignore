@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+# build output
+dist/
+coverage/
+# secrets - NEVER commit
+.env
+.env.*
+!.env.example
+# logs / OS / editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# raw API dumps (cleaned data/restaurants.json IS committed)
+data/raw/
+
+# real study data (participants' words): keep out of git
+study-data/
