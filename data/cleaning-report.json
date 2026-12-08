@@ -1,0 +1,238 @@
+{
+  "meta": {
+    "source": "OpenStreetMap via Overpass API",
+    "attribution": "© OpenStreetMap contributors, ODbL 1.0 (https://www.openstreetmap.org/copyright)",
+    "endpoint": "https://overpass-api.de/api/interpreter",
+    "osmTimestamp": "2026-11-29T11:14:05Z",
+    "fetchedAt": "2026-11-29T11:14:52.328Z",
+    "origin": {
+      "name": "NUST, H-12 Islamabad",
+      "lat": 33.6425,
+      "lng": 72.993
+    },
+    "radiusMeters": 7000
+  },
+  "input": 307,
+  "dropped": [
+    {
+      "osm": "node/659736441",
+      "name": "Food 24 Hours",
+      "reason": "shop=supermarket"
+    },
+    {
+      "osm": "node/2192200538",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/2198384150",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/2412750105",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/3093742473",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/4706334989",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/4958148407",
+      "name": "Jayson Group",
+      "reason": "manual: Jayson Group: name suggests a company, no food signal in OSM tags (unverified)"
+    },
+    {
+      "osm": "node/4958569724",
+      "name": "Fancy Catering And Party Dacotors",
+      "reason": "manual: Fancy Catering And Party Decorators: catering/decor business, not a place to order a meal"
+    },
+    {
+      "osm": "node/4958569737",
+      "name": "Bismillah Chicken Mutton & Beef Shop",
+      "reason": "manual: Bismillah Chicken Mutton & Beef Shop: butcher, mis-tagged as food court"
+    },
+    {
+      "osm": "node/6193011685",
+      "name": "Lala Ayub Khokha",
+      "reason": "kiosk/vendor/stall"
+    },
+    {
+      "osm": "node/6199040486",
+      "name": "Okara Dairy",
+      "reason": "shop, not a restaurant"
+    },
+    {
+      "osm": "node/6204127285",
+      "name": "Rab Nawaz Khoka",
+      "reason": "kiosk/vendor/stall"
+    },
+    {
+      "osm": "node/6219136090",
+      "name": "Noomi Tuck Shop",
+      "reason": "kiosk/vendor/stall"
+    },
+    {
+      "osm": "node/6434370029",
+      "name": "CDA Khoka",
+      "reason": "kiosk/vendor/stall"
+    },
+    {
+      "osm": "node/6609640185",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/6609646687",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/7288411982",
+      "name": "Kashmiri Tea(Vendor)",
+      "reason": "kiosk/vendor/stall"
+    },
+    {
+      "osm": "node/9931387018",
+      "name": "Food stalls",
+      "reason": "generic label, not a business name"
+    },
+    {
+      "osm": "node/9931387020",
+      "name": "Teahouse",
+      "reason": "generic label, not a business name"
+    },
+    {
+      "osm": "node/9931406217",
+      "name": "Food stalls",
+      "reason": "generic label, not a business name"
+    },
+    {
+      "osm": "node/11107185007",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/11117030506",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/11117030905",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/11117033907",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/11117045205",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/12229494304",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "node/12229985623",
+      "name": "FRUIT & JUICE SHOP",
+      "reason": "shop, not a restaurant"
+    },
+    {
+      "osm": "node/12740850401",
+      "name": "Punjab Milk Shop",
+      "reason": "shop, not a restaurant"
+    },
+    {
+      "osm": "node/12741046301",
+      "name": "Punjab Milk Shop",
+      "reason": "shop, not a restaurant"
+    },
+    {
+      "osm": "node/13410174702",
+      "name": null,
+      "reason": "no name"
+    },
+    {
+      "osm": "way/233815073",
+      "name": "Rawaj Benquet Hall",
+      "reason": "manual: Rawaj Banquet Hall: event venue, not a restaurant you order from"
+    },
+    {
+      "osm": "way/550470424",
+      "name": null,
+      "reason": "no name"
+    }
+  ],
+  "merged": [
+    {
+      "kept": "CRISPY BROAST",
+      "keptOsm": "node/4880224240",
+      "removed": "Crispy Broast",
+      "removedOsm": "node/6195722594",
+      "metersApart": 38
+    },
+    {
+      "kept": "Zeeshan Restaurant",
+      "keptOsm": "node/4880197884",
+      "removed": "Zeeshan",
+      "removedOsm": "node/6195731793",
+      "metersApart": 29
+    },
+    {
+      "kept": "Shani Chips",
+      "keptOsm": "node/4889743714",
+      "removed": "Shani Chips",
+      "removedOsm": "node/6203579986",
+      "metersApart": 29
+    },
+    {
+      "kept": "Dera Khyber Restaurant",
+      "keptOsm": "node/4880224236",
+      "removed": "Dera Khyber",
+      "removedOsm": "node/6219126292",
+      "metersApart": 68
+    },
+    {
+      "kept": "Amigos Cuisine",
+      "keptOsm": "node/4880224231",
+      "removed": "Amigos Cuisine",
+      "removedOsm": "node/6219159987",
+      "metersApart": 97
+    },
+    {
+      "kept": "New Quetta Shah G Cafe",
+      "keptOsm": "node/4880224237",
+      "removed": "New Quetta Shah G Cafe",
+      "removedOsm": "node/6219159988",
+      "metersApart": 76
+    },
+    {
+      "kept": "Meet up Cafe",
+      "keptOsm": "node/6143381069",
+      "removed": "Meet up Cafe",
+      "removedOsm": "node/6432414575",
+      "metersApart": 9
+    },
+    {
+      "kept": "Concordia 2 Cafe",
+      "keptOsm": "node/2200204230",
+      "removed": "Concordia 2 (C2)",
+      "removedOsm": "way/209650351",
+      "metersApart": 14
+    }
+  ],
+  "invalidHours": [],
+  "kept": 267
+}

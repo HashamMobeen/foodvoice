@@ -1,0 +1,9 @@
+{
+  "_about": "Hand-reviewed OSM entries excluded from data/restaurants.json, with reasons. Pattern-based drops (kiosks, shops, unnamed) happen in src/logic/cleanRestaurants.js and are listed in data/cleaning-report.json. Edit this file to include/exclude places, then rerun `npm run fetch:data -- --from-raw`.",
+  "exclude": {
+    "node/4958148407": "Jayson Group: name suggests a company, no food signal in OSM tags (unverified)",
+    "node/4958569724": "Fancy Catering And Party Decorators: catering/decor business, not a place to order a meal",
+    "way/233815073": "Rawaj Banquet Hall: event venue, not a restaurant you order from",
+    "node/4958569737": "Bismillah Chicken Mutton & Beef Shop: butcher, mis-tagged as food court"
+  }
+}

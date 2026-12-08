@@ -1,0 +1,24 @@
+{
+  "_about": "Typed-area location fallback (privacy: no GPS needed). Coordinates from OpenStreetMap Nominatim, looked up 2026-11-29. (c) OpenStreetMap contributors, ODbL.",
+  "areas": [
+    { "id": "nust", "label": "NUST campus (H-12)", "lat": 33.6425, "lng": 72.993 },
+    { "id": "h-12", "label": "H-12", "lat": 33.643728, "lng": 72.991979 },
+    { "id": "h-11", "label": "H-11", "lat": 33.654391, "lng": 73.009154 },
+    { "id": "h-10", "label": "H-10", "lat": 33.662528, "lng": 73.025491 },
+    { "id": "h-9", "label": "H-9", "lat": 33.672762, "lng": 73.044367 },
+    { "id": "h-8", "label": "H-8", "lat": 33.680307, "lng": 73.062048 },
+    { "id": "g-13", "label": "G-13", "lat": 33.651453, "lng": 72.962072 },
+    { "id": "g-12", "label": "G-12", "lat": 33.65954, "lng": 72.980982 },
+    { "id": "g-11", "label": "G-11", "lat": 33.668724, "lng": 72.998738 },
+    { "id": "g-10", "label": "G-10", "lat": 33.677722, "lng": 73.018701 },
+    { "id": "g-9", "label": "G-9", "lat": 33.691436, "lng": 73.03072 },
+    { "id": "f-11", "label": "F-11", "lat": 33.684393, "lng": 72.989544 },
+    { "id": "f-10", "label": "F-10", "lat": 33.691821, "lng": 73.006684 },
+    { "id": "e-11", "label": "E-11", "lat": 33.695119, "lng": 72.972418 },
+    { "id": "d-12", "label": "D-12", "lat": 33.701808, "lng": 72.948625 },
+    { "id": "i-8", "label": "I-8", "lat": 33.668857, "lng": 73.07296 },
+    { "id": "i-9", "label": "I-9", "lat": 33.657548, "lng": 73.055565 },
+    { "id": "i-10", "label": "I-10", "lat": 33.648206, "lng": 73.036919 },
+    { "id": "i-11", "label": "I-11", "lat": 33.640672, "lng": 73.02069 }
+  ]
+}
