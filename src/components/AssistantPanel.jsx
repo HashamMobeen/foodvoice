@@ -13,16 +13,9 @@ const STATUS = {
   error: { label: 'Problem', hint: 'See the message below.' },
 }
 
-const PROMPT_CHIPS = [
-  'cheap spicy biryani, open now',
-  'pizza near me',
-  'burger under 700',
-  'two zinger burgers and a Pepsi',
-  'make that three',
-  'sasta chai nazdeek',
-  'undo',
-  'checkout',
-]
+// Iteration 1 (heuristic evaluation #2, #9): 4 search examples instead of 8. "undo" and
+// "checkout" only produced "your cart is empty" on the home screen.
+const PROMPT_CHIPS = ['cheap spicy biryani, open now', 'pizza near me', 'two zinger burgers and a Pepsi', 'sasta chai nazdeek']
 
 const HOLD_MS = 350
 const BRAINS = { groq: 'Groq AI', gemini: 'Google Gemini AI', claude: 'Claude AI', rules: 'built-in rules (on this device)' }
@@ -65,6 +58,7 @@ export default function AssistantPanel() {
 
   return (
     <section className={`assistant state-${fv.status}`} aria-label="Assistant">
+      {/* Iteration 1 (heuristic evaluation #1, #2): mic, type box and Send share one row */}
       <div className="assistant-row">
         <button
           type="button"
@@ -83,11 +77,17 @@ export default function AssistantPanel() {
           <span>{listening ? 'Listening' : 'Hold to talk'}</span>
         </button>
 
-        <div className="state" role="status" aria-live="polite">
-          <span className={`dot ${fv.status}`} aria-hidden="true" />
-          <strong>{s.label}</strong>
-          <span id="mic-hint" className="hint">{s.hint}</span>
-        </div>
+        <form className="type-row" onSubmit={submit}>
+          <label htmlFor="cmd" className="sr-only">Type a request</label>
+          <input
+            id="cmd"
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="Or type a request, e.g. cheap spicy biryani open now"
+            autoComplete="off"
+          />
+          <button type="submit">Send</button>
+        </form>
 
         {(fv.status === 'speaking' || listening || fv.status === 'thinking') && (
           <button type="button" className="stop" onClick={fv.interrupt}>
@@ -96,13 +96,31 @@ export default function AssistantPanel() {
         )}
       </div>
 
-      <p className="transcript" aria-live="off">
-        {listening ? (
-          <><span className="label">Hearing:</span> {fv.interim || <em>(say something)</em>}</>
-        ) : fv.lastHeard ? (
-          <><span className="label">You said:</span> “{fv.lastHeard}”</>
-        ) : null}
-      </p>
+      <div className="assistant-meta">
+        <div className="state" role="status" aria-live="polite">
+          <span className={`dot ${fv.status}`} aria-hidden="true" />
+          <strong>{s.label}</strong>
+          <span id="mic-hint" className="hint">{s.hint}</span>
+        </div>
+        <div className="chips" role="group" aria-label="Example requests you can try">
+          <span className="chips-label" aria-hidden="true">Try:</span>
+          {PROMPT_CHIPS.map((c) => (
+            <button key={c} type="button" onClick={() => fv.handleUtterance(c, 'chip')}>
+              {c}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {(listening || fv.lastHeard) && (
+        <p className="transcript" aria-live="off">
+          {listening ? (
+            <><span className="label">Hearing:</span> {fv.interim || <em>(say something)</em>}</>
+          ) : (
+            <><span className="label">You said:</span> “{fv.lastHeard}”</>
+          )}
+        </p>
+      )}
 
       {fv.reply && (
         <p className="reply" aria-live="polite">
@@ -119,25 +137,6 @@ export default function AssistantPanel() {
         </p>
       )}
 
-      <form className="type-row" onSubmit={submit}>
-        <label htmlFor="cmd" className="sr-only">Type a request</label>
-        <input
-          id="cmd"
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          placeholder="Or type: cheap spicy biryani open now   ( / to focus )"
-          autoComplete="off"
-        />
-        <button type="submit">Send</button>
-      </form>
-
-      <div className="chips" role="group" aria-label="Example requests you can try">
-        {PROMPT_CHIPS.map((c) => (
-          <button key={c} type="button" onClick={() => fv.handleUtterance(c, 'chip')}>
-            {c}
-          </button>
-        ))}
-      </div>
     </section>
   )
 }

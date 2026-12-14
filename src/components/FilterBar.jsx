@@ -55,28 +55,33 @@ export default function FilterBar({ touchOnly }) {
         </select>
       </div>
       <div className="field">
-        <label htmlFor="dist">Distance: up to {c.maxDistanceKm} km</label>
+        <label htmlFor="dist">Within {c.maxDistanceKm} km</label>
         <input id="dist" type="range" min="0.5" max={config.radiusMeters / 1000} step="0.5" value={c.maxDistanceKm} onChange={(e) => set({ maxDistanceKm: Number(e.target.value) })} />
       </div>
       <div className="field">
-        <label htmlFor="price">Budget (a main dish)</label>
+        <label htmlFor="price">Budget (main dish)</label>
         <select id="price" value={c.maxPrice ?? ''} onChange={(e) => set({ maxPrice: e.target.value ? Number(e.target.value) : null })}>
           {PRICE_OPTIONS.map((p) => <option key={p ?? 'any'} value={p ?? ''}>{p ? `Under PKR ${p}` : 'Any price'}</option>)}
         </select>
       </div>
-      <div className="field">
-        <label htmlFor="rating">Minimum rating</label>
-        <select id="rating" value={c.minRating ?? ''} onChange={(e) => set({ minRating: e.target.value ? Number(e.target.value) : null })} aria-describedby="rating-note">
-          <option value="">Any</option>
-          {[3, 3.5, 4, 4.5].map((r) => <option key={r} value={r}>{r}+</option>)}
-        </select>
-        <small id="rating-note">No ratings in our map data yet, so this won’t remove places.</small>
-      </div>
       <div className="field checks">
         <label><input type="checkbox" checked={c.openNow} onChange={(e) => set({ openNow: e.target.checked })} /> Open now</label>
-        <label><input type="checkbox" checked={c.vegetarian} onChange={(e) => set({ vegetarian: e.target.checked })} /> Vegetarian options</label>
-        <label><input type="checkbox" checked={c.spicy} onChange={(e) => set({ spicy: e.target.checked })} /> Spicy dishes</label>
+        <label><input type="checkbox" checked={c.vegetarian} onChange={(e) => set({ vegetarian: e.target.checked })} /> Vegetarian</label>
+        <label><input type="checkbox" checked={c.spicy} onChange={(e) => set({ spicy: e.target.checked })} /> Spicy</label>
       </div>
+      {/* Iteration 1 (heuristic evaluation #2, #6): the rating control moves under "More"
+          because the map data has no ratings, so it never changes the results. */}
+      <details className="more-filters">
+        <summary>More{c.minRating ? ' (1)' : ''}</summary>
+        <div className="field">
+          <label htmlFor="rating">Minimum rating</label>
+          <select id="rating" value={c.minRating ?? ''} onChange={(e) => set({ minRating: e.target.value ? Number(e.target.value) : null })} aria-describedby="rating-note">
+            <option value="">Any</option>
+            {[3, 3.5, 4, 4.5].map((r) => <option key={r} value={r}>{r}+</option>)}
+          </select>
+          <small id="rating-note">No ratings in the map data, so this won’t remove places.</small>
+        </div>
+      </details>
 
       {active.length > 0 && (
         <div className="active-filters" role="group" aria-label="Active filters">
