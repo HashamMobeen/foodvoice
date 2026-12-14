@@ -32,6 +32,10 @@ export function splitSentences(text, max = 180) {
   return out
 }
 
+/** Longest a chunk should take to speak: about 9 characters per second at rate 1, plus 2.5 s. Exported for tests. */
+export const START_TIMEOUT_MS = 2500
+export const maxChunkMs =(chunk, rate = 1) => Math.round((String(chunk).length * 110) / Math.max(0.5, rate) + 2500)
+
 const FALLBACKS = {
   en: ['en-PK', 'en-IN', 'en-GB', 'en-US', 'en'],
   ur: ['ur-PK', 'ur-IN', 'ur', 'hi-IN'], // Hindi voice reads Roman/Urdu words better than English if Urdu is missing
@@ -78,11 +82,34 @@ export function createBrowserTTS() {
     u.rate = job.rate
     u.lang = job.voice?.lang || job.lang
     if (job.voice) u.voice = job.voice
-    u.onend = () => current === job && speakNext()
+    // Safety net (bug found 14 Dec): some browsers/PCs without voices never fire "end", which
+    // left the app stuck on "Speaking" with a Stop button. Move on after a generous estimate.
+    let done = false
+    let started = false
+    const next = () => {
+      if (done) return
+      done = true
+      clearTimeout(watchdog)
+      clearTimeout(startCheck)
+      if (current === job) speakNext()
+    }
+    const watchdog = setTimeout(next, maxChunkMs(chunk, job.rate))
+    // if speech hasn't even started after 2.5 s, the engine isn't working: don't wait the full estimate
+    const startCheck = setTimeout(() => {
+      if (!started) {
+        current?.onError?.('no_start')
+        if (current) queue = [] // skip the rest of this reply too
+        next()
+      }
+    }, START_TIMEOUT_MS)
+    u.onstart = () => {
+      started = true
+    }
+    u.onend = next
     u.onerror = (e) => {
       if (current !== job) return
       if (e.error !== 'interrupted' && e.error !== 'canceled') job.onError?.(e.error)
-      speakNext()
+      next()
     }
     synth().speak(u)
   }

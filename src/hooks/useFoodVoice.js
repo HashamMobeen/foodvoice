@@ -93,6 +93,8 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
   const [lastHeard, setLastHeard] = useState('')
   const [reply, setReply] = useState('')
   const [orders, setOrders] = useState(initialHistory || [])
+  const utterSeq = useRef(0)
+  const [confirmRequest, setConfirmRequest] = useState(null) // in-app yes/no dialog for touch actions
   const [failures, setFailures] = useState(0) // consecutive misunderstandings (frustration detection, Module 6)
 
   // order history arrives after data loads: adopt it (React "derive state from props" pattern)
@@ -198,6 +200,7 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
       dispatchCart({ type: 'clear' })
       setPending(null)
       logger.event('order_placed', { inputMode, detail: `${order.id} total=${order.total}` })
+      if (inputMode === 'touch') setReply('')
       navigate(`order/${order.id}`)
       return order
     },
@@ -257,6 +260,7 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
       setInterim('')
       setStatus('thinking')
       logger.event('input', { inputMode, text: clean })
+      const seq = ++utterSeq.current // a newer request makes this one stale
       const c = ctxRef.current
       let p
       try {
@@ -268,8 +272,14 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
           lastIntent: c.parsed?.intent,
         })
       } catch (err) {
+        if (seq !== utterSeq.current) return
         logger.event('error', { error: 'parse_failed', detail: err.message })
         return say("Sorry, something went wrong understanding that. Please try again or use the buttons.")
+      }
+      if (seq !== utterSeq.current) {
+        // the user already asked something else: don't let this older answer overwrite it
+        logger.event('stale_reply_ignored', { inputMode, detail: clean.slice(0, 60) })
+        return
       }
       setBrain({ source: p.source, fellBack: !!p.fellBack })
       const meta = p.meta ? ` model=${p.meta.model} ms=${p.meta.ms} tokens=${p.meta.tokens}` : ''
@@ -392,18 +402,21 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
       if (!order) return
       const label = kind === 'usual' ? 'your usual' : 'your last order'
       const out = buildReorder(order, { cart, getMenu: (r) => menuStore.getMenu(r), findRestaurant: (id) => restaurantById.get(id) }, label)
-      let actions = out.actions
-      if (actions[0]?.type === 'setPending') {
-        // no voice dialogue in touch: ask with the browser's own confirm dialog
-        if (!window.confirm(out.reply)) return
-        actions = actions[0].pending.actions
+      const run = (actions, reply) => {
+        for (const a of actions) {
+          if (a.type === 'cart') dispatchCart(a.action)
+          if (a.type === 'open') navigate(`r/${a.restaurant.id}`)
+        }
+        logger.event('reorder', { inputMode: 'touch', detail: `${kind} ${order.restaurantId}` })
+        setReply(reply)
       }
-      for (const a of actions) {
-        if (a.type === 'cart') dispatchCart(a.action)
-        if (a.type === 'open') navigate(`r/${a.restaurant.id}`)
+      if (out.actions[0]?.type === 'setPending') {
+        // replacing a cart from another restaurant: ask first, in the app's own dialog (heuristic #5)
+        const pending = out.actions[0].pending
+        setConfirmRequest({ message: out.reply, confirmLabel: 'Replace cart', onConfirm: () => run(pending.actions, pending.reply) })
+        return
       }
-      logger.event('reorder', { inputMode: 'touch', detail: `${kind} ${order.restaurantId}` })
-      setReply(out.reply)
+      run(out.actions, out.reply)
     },
     [orders, cart, restaurantById, navigate],
   )
@@ -468,7 +481,7 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
     ranked, shown, setShown,
     cart, cartAction, totals, canUndo: canUndo(cart), cartMenu,
     pending, setPending, placeOrder, cancelOrder, orders,
-    status, interim, lastHeard, reply, failures, aiReasons, reorderFrom,
+    status, interim, lastHeard, reply, failures, aiReasons, reorderFrom, confirmRequest, setConfirmRequest,
     frustration, frustrationReason: frustration ? REASONS[frustration.reason] : null,
     acceptTouch: () => {
       logger.event('frustration_accept', { inputMode: 'touch', detail: frustration?.reason })

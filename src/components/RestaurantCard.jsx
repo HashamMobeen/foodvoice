@@ -30,8 +30,8 @@ export default function RestaurantCard({ result, rank, showScore }) {
         <span>{formatDistance(result.distanceM)}</span>
         <span>{cuisines.length ? cuisines.join(', ') : 'Cuisine unknown'}{r.cuisine?.length > 3 ? ` +${r.cuisine.length - 3}` : ''}</span>
         <span title="Typical main dish (simulated price)">~PKR {price}</span>
-        <OpenBadge hours={r.openingHours} />
-        {r.rating != null ? <span>★ {r.rating}</span> : <span className="muted">No rating</span>}
+        {r.openingHours && <OpenBadge hours={r.openingHours} />}
+        {r.rating != null && <span>★ {r.rating}</span>}
       </p>
       {fv.settings.mode === 'voice' && fv.parsed && (
         <p className="reason">

@@ -265,3 +265,17 @@ button.small { min-height: 36px; padding: 0.15rem 0.7rem; font-size: 0.9rem; }
 .more-filters summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; color: var(--brand-dark); }
 .more-filters[open] { flex-basis: 100%; }
 .results h2 { margin: 0 0 0.4rem; }
+
+/* ---------- Iteration 1, part 2: remaining heuristic findings ---------- */
+/* #3 one filled style for the main action on each screen (Add); others stay outlined */
+.menu-items button.add { background: var(--brand); color: #fff; }
+.menu-items button.add:hover { background: var(--brand-dark); }
+/* #8 one note about unknown data above the list */
+.data-note { font-size: 0.85rem; color: var(--muted); margin: 0 0 0.5rem; }
+/* #12 link to the list of things you can say */
+.help-link { font-size: 0.85rem; font-weight: 600; margin-left: 0.25rem; }
+/* #16 short confirmation after switching mode */
+.mode-toast { position: absolute; left: 50%; transform: translateX(-50%); top: 100%; margin: 0.35rem 0 0; background: var(--fg); color: #fff; padding: 0.3rem 0.8rem; border-radius: 8px; font-size: 0.85rem; pointer-events: none; }
+.mode-toast:empty { display: none; }
+.app-header { position: sticky; }
+.modal h2 { margin-top: 0; }

@@ -4,6 +4,15 @@ import { useMemo } from 'react'
 import { useFV } from '../hooks/useFoodVoice.js'
 import { config } from '../config.js'
 
+// Heuristic evaluation #7: readable cuisine names instead of raw map-data tags
+const CUISINE_LABELS = {
+  pakistani: 'Pakistani / desi', bbq: 'BBQ & kebab', fast_food: 'Fast food', coffee_shop: 'Coffee shop', cafe: 'Café',
+  tandoor: 'Tandoor (naan)', arab: 'Arabic', afghan: 'Afghan', biryani: 'Biryani', pulao: 'Pulao', paratha: 'Paratha',
+  street_food: 'Street food', ice_cream: 'Ice cream',
+}
+const HIDDEN_ALIASES = new Set(['regional', 'kebab'])
+const cuisineLabel = (t) => CUISINE_LABELS[t] || t.charAt(0).toUpperCase() + t.slice(1).replace(/_/g, ' ')
+
 const PRICE_OPTIONS = [null, 400, 600, 800, 1000, 1500, 2500]
 
 export default function FilterBar({ touchOnly }) {
@@ -15,7 +24,7 @@ export default function FilterBar({ touchOnly }) {
   const cuisines = useMemo(() => {
     const counts = {}
     for (const r of fv.restaurants) for (const t of r.cuisine || []) counts[t] = (counts[t] || 0) + 1
-    return Object.entries(counts).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]).map(([t]) => t)
+    return Object.entries(counts).filter(([t, n]) => n >= 3 && !HIDDEN_ALIASES.has(t)).sort((a, b) => b[1] - a[1]).map(([t]) => t)
   }, [fv.restaurants])
 
   const active = []
@@ -51,7 +60,7 @@ export default function FilterBar({ touchOnly }) {
           onChange={(e) => set({ cuisine: e.target.value ? [e.target.value] : [], dish: [] })}
         >
           <option value="">Any</option>
-          {cuisines.map((t) => <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>)}
+          {cuisines.map((t) => <option key={t} value={t}>{cuisineLabel(t)}</option>)}
         </select>
       </div>
       <div className="field">

@@ -150,3 +150,49 @@ describe('browser TTS helpers', () => {
     expect(pickVoice([], 'en-PK')).toBeNull()
   })
 })
+
+describe('browser TTS safety net (bug fix 14 Dec)', () => {
+  const setup = async (fireStart) => {
+    const { createBrowserTTS, maxChunkMs, START_TIMEOUT_MS } = await import('../src/adapters/tts/browser.js')
+    const spoken = []
+    globalThis.SpeechSynthesisUtterance = class { constructor(t) { this.text = t } }
+    globalThis.window = {
+      speechSynthesis: {
+        getVoices: () => [],
+        // never fires onend (the bug scenario); fires onstart only if the engine "works"
+        speak: (u) => { spoken.push(u.text); if (fireStart) u.onstart?.() },
+        cancel: () => {},
+        speaking: false,
+        addEventListener: () => {},
+      },
+    }
+    return { tts: createBrowserTTS(), spoken, maxChunkMs, START_TIMEOUT_MS }
+  }
+  afterEach(() => {
+    delete globalThis.SpeechSynthesisUtterance
+    delete globalThis.window
+    vi.useRealTimers()
+  })
+
+  it('gives up quickly when speech never starts (no voices installed)', async () => {
+    vi.useFakeTimers()
+    const { tts, spoken, START_TIMEOUT_MS } = await setup(false)
+    const onEnd = vi.fn()
+    tts.speak('I found 12 places. The first is RETRO.', { onEnd })
+    vi.advanceTimersByTime(START_TIMEOUT_MS + 10)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+    expect(spoken).toHaveLength(1)
+    expect(tts.isSpeaking()).toBe(false)
+  })
+
+  it('moves on when speech starts but the end is never reported', async () => {
+    vi.useFakeTimers()
+    const { tts, spoken, maxChunkMs } = await setup(true)
+    const onEnd = vi.fn()
+    tts.speak('I found 12 places. The first is RETRO.', { onEnd })
+    vi.advanceTimersByTime(maxChunkMs('I found 12 places.') + 10)
+    expect(spoken).toHaveLength(2)
+    vi.advanceTimersByTime(maxChunkMs('The first is RETRO.') + 10)
+    expect(onEnd).toHaveBeenCalledTimes(1)
+  })
+})

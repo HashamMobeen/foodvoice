@@ -48,6 +48,7 @@ export default function OrderStatusPage() {
           ))}
         </ol>
       )}
+      {!cancelled && <p>You can cancel within 1 minute of placing the order.</p>}
       <p className="simulated-note" role="note">Simulated tracking for the study (sped up). No real delivery.</p>
       {!cancelled && elapsed < CANCEL_WINDOW_S && (
         <button type="button" onClick={() => fv.cancelOrder(order.id)}>

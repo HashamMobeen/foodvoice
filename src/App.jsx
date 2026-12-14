@@ -21,6 +21,8 @@ import HelpPage from './components/HelpPage.jsx'
 import LocationConsent from './components/LocationConsent.jsx'
 import RecentOrders from './components/RecentOrders.jsx'
 import FrustrationBanner from './components/FrustrationBanner.jsx'
+import MicButton from './components/MicButton.jsx'
+import ConfirmDialog from './components/ConfirmDialog.jsx'
 
 const isTyping = (el) => el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName))
 const isControl = (el) => el && ['BUTTON', 'A', 'SUMMARY'].includes(el.tagName)
@@ -138,6 +140,7 @@ export default function App() {
         <span>Restaurant data © OpenStreetMap contributors (ODbL). Menus, prices and orders are simulated.</span>
         <a href="#/analytics">Analytics</a>
       </footer>
+      <ConfirmDialog />
       {!loading && !settings.location && (
         <LocationConsent
           onChoose={(loc) => updateSettings({ location: loc })}
@@ -156,18 +159,8 @@ function MiniMic() {
   const listening = fv.status === 'listening'
   return (
     <div className="mini-mic" role="region" aria-label="Assistant">
-      <button
-        type="button"
-        className={`mic small ${listening ? 'live' : ''}`}
-        aria-pressed={listening}
-        onClick={() => {
-          if (listening) return fv.stopListening()
-          fv.startListening()
-          fv.armAutoStop() // compact bar is tap-to-talk
-        }}
-      >
-        {listening ? 'Listening… tap to stop' : 'Tap to talk'}
-      </button>
+      {/* same mic behaviour as the home screen (heuristic evaluation #4) */}
+      <MicButton compact />
       <form
         className="type-row mini"
         onSubmit={(e) => {

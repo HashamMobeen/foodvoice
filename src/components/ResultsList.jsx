@@ -44,6 +44,11 @@ export default function ResultsList() {
         <span className="count">{Math.min(fv.shown, total)} of {total}</span> places
         <span className="sort-note">{fv.settings.sortBy === 'distance' ? 'sorted by distance' : fv.parsed ? 'best matches first' : 'recommended for you'}</span>
       </h2>
+      {/* heuristic evaluation #8: said once here instead of on every card */}
+      <p className="data-note">
+        Opening hours are known for {results.filter((x) => x.restaurant.openingHours).length} of these {total} places; the others show no hours.
+        Ratings aren't available in the map data.
+      </p>
       <ol className="cards">
         {visible.map((res, i) => (
           <li key={res.restaurant.id}>
