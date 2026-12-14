@@ -10,14 +10,14 @@ export const RANKED_TASKS = ['T1', 'T4']
 
 // Short labels for the researcher screen (full wording is in docs/eval/09-task-sheet.md)
 export const TASK_LABELS = {
-  T1a: 'Cheap & spicy, open now: add a main dish',
-  T1b: 'Cheap & vegetarian, near you: add a main dish',
+  T1a: 'Spicy main under PKR 700, open now: add to cart',
+  T1b: 'Vegetarian main under PKR 600, within 2 km: add to cart',
   T2a: 'Two zinger burgers + a Pepsi, then make it three (stop at confirmation)',
   T2b: 'Two chicken shawarmas + a 7Up, then make it three (stop at confirmation)',
   T3a: 'Reorder your usual and place the order',
   T3b: 'Repeat your last order and place it',
-  T4a: 'Family dinner under PKR 3,000, close + good, find out why',
-  T4b: 'Office lunch for 4 under PKR 2,500, close + good, find out why',
+  T4a: 'Family dinner: 3 desi mains, total under PKR 3,000, within 3 km, explain why',
+  T4b: 'Office lunch: 4 fast-food mains, total under PKR 2,500, within 3 km, explain why',
   T5a: 'Ask in Roman Urdu/Urdu for something cheap nearby, add, undo',
   T5b: 'Ask in Roman Urdu/Urdu for tea nearby, add, undo',
 }

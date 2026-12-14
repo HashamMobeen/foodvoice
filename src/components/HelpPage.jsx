@@ -32,9 +32,9 @@ export default function HelpPage() {
       <h2>Privacy</h2>
       <p>
         FoodVoice stores no voice recordings. Chrome turns your speech into text. To understand a request, its <strong>text</strong> (with
-        your cart and the open menu) may be sent to an AI service: Groq, or Google Gemini as a backup. Google may use free-tier text to
-        improve its products, so <strong>please don't say personal details</strong>. Your location is never sent. Study logs stay in this
-        browser and contain text, not audio.
+        your cart and the open menu) is sent to the Groq AI service. If it is unavailable, simple matching on this device is used instead.
+        <strong> Please don't say personal details.</strong> Your location is never sent. Study logs stay in this browser and contain text,
+        not audio.
       </p>
       <p><a href="#/">Back to home</a></p>
     </section>

@@ -39,7 +39,7 @@ export default function SettingsPage({ settings, update }) {
           <option value="ur-PK">Urdu (Pakistan)</option>
         </select>
         <label><input type="checkbox" checked={settings.speakReplies} onChange={(e) => update({ speakReplies: e.target.checked })} /> Read replies aloud</label>
-        <p className="note">Privacy: FoodVoice never records or stores your voice. Chrome turns speech into text. That text may be sent to an AI service (Groq, or Google Gemini as backup) to understand it.</p>
+        <p className="note">Privacy: FoodVoice never records or stores your voice. Chrome turns speech into text. That text is sent to the Groq AI service to understand it (or matched on this device if Groq is unavailable).</p>
         <VoiceCheck lang={settings.speechLang} />
       </fieldset>
 
