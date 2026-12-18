@@ -6,6 +6,7 @@ import { menuStore } from '../logic/menuGenerator.js'
 import LocationConsent from './LocationConsent.jsx'
 import VoiceCheck from './VoiceCheck.jsx'
 import StudyPanel from './StudyPanel.jsx'
+import LearnedPanel from './LearnedPanel.jsx'
 
 export default function SettingsPage({ settings, update }) {
   const fv = useFV()
@@ -53,11 +54,13 @@ export default function SettingsPage({ settings, update }) {
         )}
       </fieldset>
 
+      <LearnedPanel />
+
       <StudyPanel settings={settings} update={update} />
 
       <fieldset>
         <legend>Reset (between participants)</legend>
-        <button type="button" onClick={() => { if (window.confirm('Empty the cart and restore the original simulated order history?')) { fv.cartAction({ type: 'clear' }); orderStore.reset(); window.location.reload() } }}>
+        <button type="button" onClick={() => fv.setConfirmRequest({ message: 'Empty the cart and restore the original simulated order history?', confirmLabel: 'Reset', onConfirm: () => { fv.cartAction({ type: 'clear' }); orderStore.reset(); window.location.reload() } })}>
           Reset cart and order history
         </button>
         <button type="button" onClick={() => { menuStore.clear(); window.location.reload() }}>Clear cached menus</button>

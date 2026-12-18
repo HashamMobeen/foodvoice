@@ -300,3 +300,5 @@ input[type='checkbox'] { width: 1.4rem; height: 1.4rem; }
 @media (prefers-contrast: more) {
   :root { --bg: #ffffff; --fg: #000000; --muted: #1f1f1f; --line: #000000; --brand: #8b0000; --focus: #0000ee; }
 }
+
+.learned-list { margin: 0.4rem 0 0.8rem; padding-left: 1.2rem; display: grid; gap: 0.3rem; }

@@ -116,4 +116,8 @@ export const orderStore = {
   reset() {
     ls()?.removeItem(STORAGE_KEY)
   },
+  /** "Forget my habits": keep an empty history instead of regenerating the simulated one. */
+  clearAll() {
+    ls()?.setItem(STORAGE_KEY, '[]')
+  },
 }

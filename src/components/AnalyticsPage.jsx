@@ -1,6 +1,7 @@
 // Small analytics view over the local study log, plus CSV export.
 import { useEffect, useMemo, useRef, useSyncExternalStore } from 'react'
 import { logger, toCSV, summarizeTasks } from '../logic/logger.js'
+import { useFV } from '../hooks/useFoodVoice.js'
 
 const useEvents = () => {
   const json = useSyncExternalStore(logger.subscribe, () => JSON.stringify(logger.all().length))
@@ -20,6 +21,7 @@ function download(filename, text) {
 const mean = (xs) => (xs.length ? Math.round((xs.reduce((a, b) => a + b, 0) / xs.length) * 10) / 10 : '–')
 
 export default function AnalyticsPage() {
+  const fv = useFV()
   const h = useRef(null)
   useEffect(() => h.current?.focus({ preventScroll: true }), [])
   const events = useEvents()
@@ -48,7 +50,7 @@ export default function AnalyticsPage() {
         >
           Export task summary CSV
         </button>
-        <button type="button" onClick={() => window.confirm('Delete ALL study logs in this browser? Export first!') && logger.clear()}>
+        <button type="button" onClick={() => fv.setConfirmRequest({ message: 'Delete ALL study logs in this browser? Export the CSV first. This cannot be undone.', confirmLabel: 'Delete logs', onConfirm: () => logger.clear() })}>
           Clear logs
         </button>
       </div>
