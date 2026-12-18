@@ -279,3 +279,24 @@ button.small { min-height: 36px; padding: 0.15rem 0.7rem; font-size: 0.9rem; }
 .mode-toast:empty { display: none; }
 .app-header { position: sticky; }
 .modal h2 { margin-top: 0; }
+
+/* --- accessibility pass (iteration 2) --- */
+/* WCAG 2.2 target size: every link/button at least 24px high, inline links get padding */
+.cards h3 a, .results h3 a, .help-link, .app-footer a { display: inline-block; padding: 0.2rem 0; min-height: 24px; }
+label:has(> input[type='checkbox']) { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px; cursor: pointer; }
+input[type='checkbox'] { width: 1.4rem; height: 1.4rem; }
+.leaflet-control-attribution a { display: inline-block; padding: 0.15rem 0.1rem; min-height: 24px; }
+/* respect the system "reduce motion" setting everywhere, not just the mic */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+/* Windows high-contrast / forced-colors mode: keep borders and focus rings visible */
+@media (forced-colors: active) {
+  button, input, select, .card { border: 2px solid ButtonText; }
+  :focus-visible { outline: 3px solid Highlight; }
+  .mic.live { outline: 4px solid Highlight; }
+}
+/* operating-system "more contrast" preference switches on the same palette as the Settings toggle */
+@media (prefers-contrast: more) {
+  :root { --bg: #ffffff; --fg: #000000; --muted: #1f1f1f; --line: #000000; --brand: #8b0000; --focus: #0000ee; }
+}

@@ -107,6 +107,12 @@ export default function App() {
     if (route.view === 'home') document.querySelector('.page-title')?.focus({ preventScroll: true })
   }, [route.view, route.id])
 
+  // each screen gets its own tab title (screen readers and the tab strip announce it)
+  useEffect(() => {
+    const names = { menu: 'Menu', cart: 'Cart', checkout: 'Checkout', status: 'Order status', settings: 'Settings', analytics: 'Study analytics', help: 'Help' }
+    document.title = names[route.view] ? `${names[route.view]} · FoodVoice` : 'FoodVoice'
+  }, [route.view])
+
   let page
   if (loading) page = <p role="status">Loading restaurants…</p>
   else if (error) page = <p role="alert">Could not load restaurant data: {error}</p>
