@@ -3,6 +3,7 @@
 // A failed provider is skipped for a while (cooldown) so users don't wait on it again.
 import { config } from '../../config.js'
 import { rulesAdapter, parseSync } from './rules.js'
+import { WHY_RE } from '../../logic/whyQuestion.js'
 import { geminiAdapter } from './gemini.js'
 import { groqAdapter } from './groq.js'
 import { claudeAdapter } from './claude.js'
@@ -60,7 +61,7 @@ const SELECTION = /^(open )?(the )?((number|no\.?) ?\d{1,2}|(first|second|third|
 
 export function isLocalCommand(text) {
   const t = String(text || '').trim()
-  if (SELECTION.test(t)) return true
+  if (SELECTION.test(t) || WHY_RE.test(t)) return true
   if (t.split(/\s+/).length > 3) return false
   const p = parseSync(t)
   return LOCAL_INTENTS.has(p.intent) && p.confidence >= 0.6

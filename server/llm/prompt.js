@@ -60,7 +60,7 @@ Intents:
 Rules:
 - items[].name: the dish in short ENGLISH menu words ("chicken biryani", "zinger burger", "pepsi", "naan"). Translate Urdu. quantity defaults to 1. modifiers like "no onions", "extra spicy".
 - correction: put the new number in "quantity".
-- filters.cuisine: only from this list: ${CUISINE_TAGS.join(', ')}. filters.dish: dish words the user named.
+- filters.cuisine: only from this list: ${CUISINE_TAGS.join(', ')}. filters.dish: dish words the user named. "desi" (desi food/khana) means cuisine "pakistani".
 - priceLevel "low" for cheap/sasta, otherwise "none" unless stated. maxPrice ONLY when the user says a number (rupees).
 - maxDistanceKm and minRating ONLY when the user gives a number.
 - weights: how much each factor matters for this request, each 0 to 1, summing to about 1. Raise distance for near me, price for cheap, rating for best, history when they ask for a suggestion or recommendation (that is a search).

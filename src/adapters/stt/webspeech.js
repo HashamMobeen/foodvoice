@@ -115,6 +115,9 @@ export function createWebSpeechAdapter() {
 
     /** Cancel: discard everything (Esc / Stop / switching to touch mode). */
     abort() {
+      // a session that already finished has had its onEnd: calling it again made the NEXT
+      // recording show "not listening" while it was still recording (pilot, 18 Dec)
+      const cbs = session && !session.delivered ? session.cbs : null
       if (session) {
         session.aborted = true
         session.delivered = true
@@ -125,7 +128,6 @@ export function createWebSpeechAdapter() {
       } catch {
         /* already stopped */
       }
-      const cbs = session?.cbs
       session = null
       rec = null
       cbs?.onEnd?.()

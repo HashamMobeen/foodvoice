@@ -320,6 +320,7 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
               replyText += ` I can't check ingredients on these sample menus, so mention "no ${a.parsed.filters.exclude[0]}" when you order.`
             }
             if (a.parsed.unsure) replyText = `I'm not completely sure I understood, so here is my best guess. ${replyText}`
+            if (res.total === restaurants.length) replyText += ' Tell me a food type or a budget to narrow this down.'
             logger.event('results', { detail: `total=${res.total}` })
             explainTop(res.results, a.parsed)
             break
@@ -340,6 +341,9 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
             navigate(`r/${a.restaurant.id}`)
             break
           }
+          case 'why':
+            logger.event('why_open', { inputMode, detail: a.restaurant.id })
+            break
           case 'navigate':
             if (a.to === 'home' && c.route.view !== 'home') navigate('')
             else if (a.to !== 'home') navigate(a.to)
@@ -392,7 +396,7 @@ export function useFoodVoice({ restaurants, history: initialHistory, settings, n
       }
       say(replyText)
     },
-    [llm, rank, navigate, placeOrder, say, tts, explainTop, restaurantById, tracker, updateSettings],
+    [llm, rank, navigate, placeOrder, say, tts, explainTop, restaurants, restaurantById, tracker, updateSettings],
   )
 
   // Touch "Order again" (feature 4): same logic as saying "my usual", never places the order

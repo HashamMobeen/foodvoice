@@ -17,6 +17,8 @@ import { HELP_TEXT, notUnderstood } from './replies.js'
 import { describeLine, cartCount } from './cart.js'
 import { extractItems } from '../adapters/llm/rules.js'
 import { lastOrder, usualOrder, usualCompanions } from './recommendations.js'
+import { WHY_RE, whyTarget, whyReply } from './whyQuestion.js'
+import { formatDistance } from './geo.js'
 
 /**
  * Feature 4: put a past order (or "the usual") back in the cart. Shared by voice/text
@@ -68,7 +70,7 @@ export function findSelection(text, results = []) {
   const t = String(text || '').toLowerCase()
   const num = t.match(/\b(?:number|no\.?|#|nambar)\s*(\d{1,2})\b/) || t.match(/^(?:open\s+)?(\d{1,2})$/)
   if (num) return results[Number(num[1]) - 1] || null
-  for (const [w, n] of Object.entries(ORDINALS)) if (new RegExp(`\\b${w}\\b( one| wala| wali)?`).test(t) && /\b(open|one|go|select|show|choose|wala|wali|kholo|that)\b/.test(t)) return results[n - 1] || null
+  for (const [w, n] of Object.entries(ORDINALS)) if (new RegExp(`\\b${w}\\b( one| wala| wali)?`).test(t) && /\b(open|one|go|select|show|choose|wala|wali|kholo|that|order|place|restaurant)\b/.test(t)) return results[n - 1] || null
   if (/\b(open|go to|show me|select|choose|kholo)\b/.test(t)) {
     const hit = results.find((r) => {
       const name = r.restaurant.name.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, '')
@@ -265,6 +267,13 @@ function decideInner(parsed, ctx) {
     if (ctx.pending.actions) return { actions: [{ type: 'setPending', pending: null }, ...ctx.pending.actions], reply: ctx.pending.reply }
   }
 
+  // "why this place?" / "why C3 Cafe?"
+  if (['unknown', 'search', 'help', 'more', 'confirm', 'deny'].includes(intent) && WHY_RE.test(raw)) {
+    const hit = whyTarget(raw, ctx.results, ctx.restaurant)
+    if (!hit) return { actions: [], reply: 'Search for food first, then ask me why I suggested a place.', error: 'nothing_to_explain' }
+    return { actions: [{ type: 'why', restaurant: hit.restaurant }], reply: whyReply(hit, ctx.results.indexOf(hit) + 1, formatDistance(hit.distanceM)) }
+  }
+
   // selecting a result by number or name ("open number 2", "the second one")
   if (['search', 'unknown', 'more', 'confirm'].includes(intent) || (intent === 'add_items' && !parsed.items.length)) {
     const sel = findSelection(raw, ctx.results)
@@ -304,6 +313,8 @@ function decideInner(parsed, ctx) {
         // "no, make that a pizza": replace the last line
         const menu = ctx.getMenu({ id: ctx.cart.restaurantId, ...(ctx.restaurant || {}) })
         const m = ctx.restaurant ? matchItem(parsed.items[0].name, menu.items) : { item: null }
+        // never swap in a look-alike dish (pilot: "zinger burger" must not become "grilled chicken burger")
+        if (m.item && m.score < CONFIDENT) return { actions: [], reply: `There is no exact "${parsed.items[0].name}" on this menu. The closest is ${m.item.name}. Say "add one ${m.item.name}" if you want it.`, error: 'item_unsure' }
         if (m.item) return { actions: [{ type: 'cart', action: { type: 'remove', itemId: line.item.id } }, { type: 'cart', action: { type: 'add', restaurant: ctx.restaurant, item: m.item, qty: parsed.items[0].quantity || line.qty } }], reply: `Replaced ${line.item.name} with ${m.item.name}.` }
       }
       return { actions: [], reply: 'What should I change it to? For example, "make that three".', error: 'unclear_correction' }
@@ -332,6 +343,9 @@ function decideInner(parsed, ctx) {
     case 'deny':
       return { actions: [], reply: 'Okay.' }
     default:
+      // a vague meal request: ask for the missing details instead of just failing
+      if (/\b(dinner|lunch|breakfast|family|colleagues|party|khana)\b/i.test(raw))
+        return { actions: [], reply: 'What kind of food would you like, and what is your budget? For example, "desi food within 3 km" or "biryani under 800".', error: 'missing_details' }
       return { actions: [], reply: notUnderstood(raw), error: 'not_understood' }
   }
 }
