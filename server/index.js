@@ -5,10 +5,12 @@ import 'dotenv/config'
 import express from 'express'
 import { fileURLToPath } from 'node:url'
 import { PROVIDERS } from './llm/providers.js'
+import { rateLimit } from './rateLimit.js'
 import { PARSE_SCHEMA, PARSE_SYSTEM, EXPLAIN_SCHEMA, EXPLAIN_SYSTEM, buildParseUser, buildExplainUser } from './llm/prompt.js'
 
 export const app = express()
 app.use(express.json({ limit: '50kb' }))
+app.use(['/api/llm', '/api/stt'], rateLimit())
 
 app.get('/api/health', (_req, res) => {
   // report only WHETHER a key is configured, never the key itself
