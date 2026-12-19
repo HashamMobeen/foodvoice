@@ -81,7 +81,7 @@ export const groq = {
   async completeOnce({ system, user, schema, name }, model, timeoutMs) {
     const reply = await postJson(
       'https://api.groq.com/openai/v1/chat/completions',
-      { Authorization: `Bearer ${process.env.GROQ_API_KEY}` },
+      { Authorization: `Bearer ${process.env.GROQ_API_KEY.trim()}` },
       {
         model,
         messages: [
